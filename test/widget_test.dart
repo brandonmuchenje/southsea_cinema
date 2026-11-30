@@ -8,8 +8,13 @@ import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/widgets/movie_card.dart';
 
 void main() {
+  setUp(() {
+    rootBundle.clear();
+  });
+
   group('MovieCard widget tests', () {
-    testWidgets('displays movie title correctly', (WidgetTester tester) async {
+    testWidgets('displays movie title and description',
+        (WidgetTester tester) async {
       const movie = Movie(
         id: 'm1',
         name: 'Haunted Heists 2026',
@@ -21,7 +26,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: MovieCard(movie: movie),
           ),
@@ -29,9 +34,11 @@ void main() {
       );
 
       expect(find.text('Haunted Heists 2026'), findsOneWidget);
+      expect(find.text('A scary movie about robbing a haunted house'),
+          findsOneWidget);
     });
 
-    testWidgets('displays age rating and screening time',
+    testWidgets('displays price and screening time',
         (WidgetTester tester) async {
       const movie = Movie(
         id: 'm1',
@@ -39,17 +46,18 @@ void main() {
         description: 'A scary movie about robbing a haunted house',
         ageRating: 'PG',
         price: 10.99,
-        imagePath: 'assets/images/oip.jpg',
+        imagePath: 'assets/images/OIP.jpg',
         screeningTime: 'Thursday 22 Oct 2026 18:00',
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: MovieCard(movie: movie),
           ),
         ),
       );
+
       expect(find.text('£10.99 • Thursday 22 Oct 2026 18:00'), findsOneWidget);
       expect(find.text('BOOK NOW'), findsOneWidget);
     });
@@ -77,30 +85,32 @@ void main() {
     });
 
     testWidgets(
-        'Tapping Book Now navigates to MovieListing with selected movie',
+        'Tapping BOOK NOW navigates to MovieListing with selected movie',
         (WidgetTester tester) async {
       await tester.pumpWidget(const SouthseaCinemaApp());
-
-      await tester.tap(find.text('Book Now').first);
       await tester.pumpAndSettle();
 
+      await tester.tap(find.text('BOOK NOW').first);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MovieListing), findsOneWidget);
       expect(find.text('Haunted Heists 2026'), findsOneWidget);
       expect(find.text('Thursday 22 Oct 2026 18:00'), findsOneWidget);
     });
 
-    testWidgets('MovieLisitng asks for a ticket when none are selected',
+    testWidgets('MovieListing asks for a ticket when none are selected',
         (WidgetTester tester) async {
       const movie = Movie(
-          id: "test",
-          name: "SpiderMan",
-          description: "Gained powers from a radioactive spider",
-          ageRating: "PG",
-          price: 5.00,
-          imagePath: 'assets/images/OIP.jpg',
-          screeningTime: 'Monday 1 Jan 2026 12:00'
-        );
+        id: 'test',
+        name: 'Test Movie',
+        description: 'Test description',
+        ageRating: 'PG',
+        price: 5.0,
+        imagePath: 'assets/images/OIP.jpg',
+        screeningTime: 'Monday 1 Jan 2026 12:00',
+      );
 
-        await tester.pumpWidget(
+      await tester.pumpWidget(
         const MaterialApp(
           home: MovieListing(movie: movie),
         ),
