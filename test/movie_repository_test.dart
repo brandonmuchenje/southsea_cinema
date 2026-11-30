@@ -33,7 +33,7 @@ void main() {
 
       final Movie first = movies[0];
       expect(first.id, 'm1');
-      expect(first.name, 'Haunted Heist 2026');
+      expect(first.name, 'Haunted Heists 2026');
       expect(first.description, isNotEmpty);
       expect(first.ageRating, isNotEmpty);
       expect(first.screeningTime, isNotEmpty);
@@ -63,7 +63,7 @@ void main() {
       final Movie movie =
           repository.getMovies().firstWhere((Movie movie) => movie.id == 'm1');
 
-      expect(movie.name, 'Haunted Heist 2026');
+      expect(movie.name, 'Haunted Heists 2026');
       expect(movie.price, 10.99);
     });
 
