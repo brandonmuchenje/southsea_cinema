@@ -92,10 +92,10 @@ void main() {
       await tester.tap(find.text('Book Now').first);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('1 Ticket'));
+      await tester.tap(find.text('0 ticket'));
       await tester.pump();
 
-      await tester.tap(find.text('add'));
+      await tester.tap(find.text('Add to Basket'));
       await tester.pump();
 
       expect(find.text('1 ticket(s) added (£10.99)'), findsOneWidget);

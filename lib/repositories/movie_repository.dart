@@ -18,7 +18,7 @@ class MovieRepository {
         description: 'A scary movie about robbing a haunted house',
         ageRating: 'PG',
         price: 10.99,
-        imagePath: 'assets/images/oip.jpg',
+        imagePath: 'assets/images/OIP.jpg',
         screeningTime: 'Thursday 22 Oct 2026 18:00',
       ),
       const Movie(
